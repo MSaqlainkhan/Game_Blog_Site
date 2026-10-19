@@ -3,16 +3,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Search, Menu, X, ArrowRight, ChevronRight } from 'lucide-react';
+import { Search, Menu, X, ChevronRight } from 'lucide-react';
 
 import { SearchModal } from './SearchModal';
 import { NAV_LINKS } from '@/lib/site';
 
-const navLinks = [
-  ...NAV_LINKS.map((link) => ({ label: link.label, href: link.href })),
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
-];
+const navLinks = NAV_LINKS.map((link) => ({ label: link.label, href: link.href }));
 
 export function Header() {
   const pathname = usePathname();
@@ -105,13 +101,7 @@ export function Header() {
               </kbd>
             </button>
 
-            <Link
-              href="/games"
-              className="hidden h-9 items-center gap-1.5 bg-ink px-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-accent sm:inline-flex"
-            >
-              <span>Explore Games</span>
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-            </Link>
+
 
             <button
               type="button"
@@ -162,14 +152,13 @@ export function Header() {
                 className="mt-4 flex h-10 w-full items-center justify-center gap-2 bg-ink text-[13px] font-semibold text-white transition-colors hover:bg-accent"
               >
                 <span>Explore All Games</span>
-                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
               </Link>
             </div>
           </nav>
         )}
       </header>
 
-      <SearchModal isOpen={searchOpen} onClose={closeSearch} />
+      <SearchModal open={searchOpen} onClose={closeSearch} />
     </>
   );
 }

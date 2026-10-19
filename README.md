@@ -33,7 +33,7 @@ All configuration is environment-driven. See [`.env.example`](.env.example).
 | --- | --- |
 | `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID` | Real AdSense publisher ID (`ca-pub-…`). Drives `/ads.txt` and the AdSense script. Never hard-coded. |
 | `NEXT_PUBLIC_ADSENSE_SLOT_*` | Real ad unit IDs, one per named slot in `lib/ads.ts`. Until these are set, slots render a labelled placeholder and no request is made to Google. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | The editorial address shown on `/contact` and `/corrections`. Until set, those pages say so plainly rather than printing a fabricated address. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Overrides the editorial address shown on `/contact`, `/corrections` and in the footer. The site owner address is the built-in fallback in `lib/site.ts`, so production builds work without this variable. |
 
 Neither ID is invented anywhere in the codebase. Both the publisher ID and the
 AdSense script value must come from your own AdSense dashboard.

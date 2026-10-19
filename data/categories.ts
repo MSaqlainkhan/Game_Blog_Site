@@ -1,79 +1,88 @@
 import { CategoryInfo, GameGenre } from '@/types';
-import { games } from './games';
 
-export const rawCategories: { name: GameGenre; slug: string; description: string; icon: string }[] = [
+export const categories: CategoryInfo[] = [
   {
+    id: 'action',
     name: 'Action',
     slug: 'action',
-    description: 'Fast-paced combat, precision mechanics, and exhilarating reflex-driven encounters.',
-    icon: 'Swords'
+    description: 'Fast-paced games focused on reflexes and combat.',
+    icon: 'Gamepad2',
+    count: 0,
   },
   {
+    id: 'adventure',
     name: 'Adventure',
     slug: 'adventure',
-    description: 'Immersive worlds, environmental exploration, and sweeping epic narrative journeys.',
-    icon: 'Compass'
+    description: 'Exploration-driven stories and quests.',
+    icon: 'Compass',
+    count: 0,
   },
   {
+    id: 'rpg',
     name: 'RPG',
     slug: 'rpg',
-    description: 'Deep character progression, tactical build diversity, and branching narrative consequences.',
-    icon: 'Shield'
+    description: 'Role-playing games with character progression.',
+    icon: 'Swords',
+    count: 0,
   },
   {
+    id: 'racing',
     name: 'Racing',
     slug: 'racing',
-    description: 'High-speed motorsport, authentic vehicle dynamics, and open-world road expeditions.',
-    icon: 'Car'
+    description: 'High-speed competition on tracks and roads.',
+    icon: 'Car',
+    count: 0,
   },
   {
+    id: 'sports',
     name: 'Sports',
     slug: 'sports',
-    description: 'Competitive athletics, team management, and realistic physical sports simulation.',
-    icon: 'Trophy'
+    description: 'Athletic competition simulations.',
+    icon: 'Trophy',
+    count: 0,
   },
   {
+    id: 'strategy',
     name: 'Strategy',
     slug: 'strategy',
-    description: 'Tactical planning, resource logistics, settlement building, and battlefield command.',
-    icon: 'Target'
+    description: 'Tactical planning and resource management.',
+    icon: 'Chess',
+    count: 0,
   },
   {
+    id: 'puzzle',
     name: 'Puzzle',
     slug: 'puzzle',
-    description: 'Intricate problem-solving, environmental deduction, and cerebral mechanics.',
-    icon: 'Brain'
+    description: 'Brain-teasing challenges and logic games.',
+    icon: 'PuzzleIcon',
+    count: 0,
   },
   {
+    id: 'horror',
     name: 'Horror',
     slug: 'horror',
-    description: 'Atmospheric psychological dread, survival resource scarcity, and spine-chilling encounters.',
-    icon: 'Ghost'
+    description: 'Atmosphere-driven suspense and survival horror.',
+    icon: 'Ghost',
+    count: 0,
   },
   {
+    id: 'indie',
     name: 'Indie',
     slug: 'indie',
-    description: 'Original artistic visions, innovative game mechanics, and passionate independent craftsmanship.',
-    icon: 'Sparkles'
+    description: 'Creative titles from independent developers.',
+    icon: 'Sprout',
+    count: 0,
   },
   {
+    id: 'multiplayer',
     name: 'Multiplayer',
     slug: 'multiplayer',
-    description: 'Cooperative campaigns, squad-based extraction, and shared digital worlds.',
-    icon: 'Users'
-  }
+    description: 'Shared experiences with friends and communities.',
+    icon: 'Users',
+    count: 0,
+  },
 ];
 
 export function getCategoriesWithCounts(): CategoryInfo[] {
-  return rawCategories.map((cat) => {
-    const count = games.filter((g) => g.genres.includes(cat.name) || g.genre === cat.name).length;
-    return {
-      id: cat.slug,
-      name: cat.name,
-      slug: cat.slug,
-      description: cat.description,
-      icon: cat.icon,
-      count
-    };
-  });
+  return categories;
 }

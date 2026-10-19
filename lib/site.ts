@@ -28,10 +28,16 @@ export const SITE_DATELINE = 'Independent gaming coverage';
 /**
  * Contact address for editorial, corrections and general enquiries.
  *
- * Left undefined until the publisher supplies a real address. Pages that need
- * it render an explicit "not yet configured" notice rather than inventing one.
+ * The publisher address is the fallback so that production builds — which do not
+ * carry the gitignored `.env.local` — still reach a real inbox. Set
+ * `NEXT_PUBLIC_CONTACT_EMAIL` on the host to override it without a code change.
+ * Pages still render an explicit "not yet configured" notice if this is cleared,
+ * rather than printing an address that would not receive mail.
  */
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || undefined;
+const DEFAULT_CONTACT_EMAIL = 's83392707@gmail.com';
+
+export const CONTACT_EMAIL =
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || DEFAULT_CONTACT_EMAIL;
 
 export function hasContactEmail(): boolean {
   return Boolean(CONTACT_EMAIL);
@@ -39,10 +45,9 @@ export function hasContactEmail(): boolean {
 
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
-  { href: '/news', label: 'News' },
-  { href: '/reviews', label: 'Reviews' },
-  { href: '/guides', label: 'Guides' },
-  { href: '/games', label: 'Games' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
 ] as const;
 
 /**

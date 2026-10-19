@@ -4,10 +4,7 @@ import { CONTACT_EMAIL, SITE_NAME, SITE_TAGLINE } from '@/lib/site';
 
 const EXPLORE_LINKS = [
   { href: '/', label: 'Home' },
-  { href: '/news', label: 'News' },
-  { href: '/reviews', label: 'Reviews' },
-  { href: '/guides', label: 'Guides' },
-  { href: '/games', label: 'Games' },
+  { href: '/blog', label: 'Blog' },
 ];
 
 const ABOUT_LINKS = [
@@ -20,6 +17,7 @@ const ABOUT_LINKS = [
 const LEGAL_LINKS = [
   { href: '/privacy-policy', label: 'Privacy Policy' },
   { href: '/terms-and-conditions', label: 'Terms' },
+  { href: '/disclaimer', label: 'Disclaimer' },
   { href: '/cookie-settings', label: 'Cookie Settings' },
 ];
 
