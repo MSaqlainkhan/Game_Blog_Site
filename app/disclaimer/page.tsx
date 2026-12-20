@@ -63,7 +63,18 @@ export default function DisclaimerPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-headline-sm font-medium text-ink mb-3">5. Contact</h2>
+          <h2 className="font-serif text-headline-sm font-medium text-ink mb-3">5. Product Recommendations and Affiliate Relationships</h2>
+          <p>
+            GamersPulse may mention hardware, software, games, or services. Mention of a product does
+            not constitute an endorsement or recommendation. We do not currently participate in
+            affiliate marketing programs. If we ever do, any affiliate relationship will be clearly
+            disclosed on the page where it appears, and affiliate partnerships will not influence our
+            buying advice or editorial conclusions.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-serif text-headline-sm font-medium text-ink mb-3">6. Contact</h2>
           <p>
             If you have any questions about this Disclaimer, please contact us via our <Link href="/contact" className="text-accent hover:text-accent-hover">contact page</Link>.
           </p>

@@ -25,19 +25,9 @@ export function getGuideBySlug(slug: string) { return undefined; }
 export function getGuidesByGame(gameSlug: string) { return []; }
 export function getRelatedGuides(slugs: string[]) { return []; }
 
-export function getAuthorFor(authorId: string) {
-  return {
-    slug: authorId,
-    name: 'GamersPulse Editorial',
-    role: 'Editorial Team',
-    bio: ['Independent gaming coverage.'],
-    coverage: ['Gaming'],
-    links: { about: '/about', editorialPolicy: '/editorial-policy', contact: '/contact' },
-  };
-}
-
 export function getGenresWithCounts() { return []; }
 export function getNewsCategoriesWithCounts() { return []; }
 
 export { articles, getAllArticles, getArticleBySlug } from '@/data/articles';
 export type { ResourceArticle, ArticleSection } from '@/data/articles';
+export { getAllAuthors, getAuthorBySlug, getAuthorFor, DEFAULT_AUTHOR_ID } from '@/data/authors';

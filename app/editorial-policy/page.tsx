@@ -12,7 +12,7 @@ import {
   Cpu,
   Mail,
   ArrowRight,
-  EyeOff
+  EyeOff,
 } from 'lucide-react';
 
 import { buildPageMetadata } from '@/lib/seo';
@@ -195,6 +195,23 @@ export default function EditorialPolicyPage() {
             articles at volume to fill keyword gaps. If a piece cannot be made genuinely useful to a
             reader, it is not published. Machine-assisted drafting is never used to fabricate
             reviews, scores, quotations, sources or reader statistics.
+          </p>
+        </section>
+
+        {/* Image Permissions */}
+        <section className="bg-white rounded border border-surface-border p-6 md:p-8">
+          <h2 className="font-serif text-headline-md font-semibold text-ink tracking-tight mb-2">
+            9. Image Permissions and Attribution
+          </h2>
+          <p className="mb-4">
+            Images on GamersPulse are used under licenses that permit editorial use, or are supplied
+            by rights holders. Every image carries alt text describing what it actually shows, and we
+            do not describe stock photography as if it depicted a specific game or event.
+          </p>
+          <p>
+            We do not scrape images from other publishers&rsquo; websites or republish copyrighted
+            artwork without permission. Where ownership of an image cannot be established, it is
+            flagged for review rather than published.
           </p>
         </section>
 

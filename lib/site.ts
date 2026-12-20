@@ -46,6 +46,7 @@ export function hasContactEmail(): boolean {
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/blog', label: 'Blog' },
+  { href: '/category/pc-gaming', label: 'Categories' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ] as const;

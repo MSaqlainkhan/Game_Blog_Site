@@ -12,8 +12,8 @@ import {
   Mail,
   ArrowRight,
   ShieldCheck,
+  Cpu,
 } from 'lucide-react';
-
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -69,13 +69,31 @@ export default function AboutPage() {
         </p>
       </div>
 
-      <div className="space-y-12 text-ink-muted leading-relaxed text-base md:text-lg">
-        {/* What We Do */}
-        <section className="bg-white rounded border border-surface-border p-6 md:p-8">
-          <h2 className="font-serif text-headline-md font-semibold text-ink tracking-tight mb-4 flex items-center gap-2">
-            <Target className="w-5 h-5 text-accent" />
-            What We Do
-          </h2>
+        <div className="space-y-12 text-ink-muted leading-relaxed text-base md:text-lg">
+          {/* Publisher Identity */}
+          <section className="bg-white rounded border border-surface-border p-6 md:p-8">
+            <h2 className="font-serif text-headline-md font-semibold text-ink tracking-tight mb-4 flex items-center gap-2">
+              <ShieldCheck className="w-5 h-5 text-accent" />
+              Publisher Identity
+            </h2>
+            <p className="mb-4">
+              GamersPulse is published by an independent editorial desk. We are not owned by a games
+              publisher, a hardware manufacturer, or a media conglomerate. Our revenue comes from
+              reader support and, where configured, display advertising — never from review scores or
+              coverage decisions.
+            </p>
+            <p>
+              The editorial desk is responsible for every article, review, and guide published here.
+              There is no separate business team that influences what we cover or how we rate it.
+            </p>
+          </section>
+
+          {/* What We Do */}
+          <section className="bg-white rounded border border-surface-border p-6 md:p-8">
+            <h2 className="font-serif text-headline-md font-semibold text-ink tracking-tight mb-4 flex items-center gap-2">
+              <Target className="w-5 h-5 text-accent" />
+              What We Do
+            </h2>
           <p className="mb-4">
             GamersPulse was founded to cut through the noise of clickbait headlines, engagement algorithms, and superficial content. As dedicated video game players and technology analysts, we produce comprehensive, readable editorial content designed to inform and assist players throughout their gaming journey.
           </p>
@@ -150,6 +168,39 @@ export default function AboutPage() {
               <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0" />
               <span>
                 <strong>Zero Sponsored Influence:</strong> Commercial partnerships or future advertising programs never dictate review verdicts, editorial conclusions, or coverage priority.
+              </span>
+            </li>
+          </ul>
+        </section>
+
+        {/* Content Research */}
+        <section className="bg-white rounded border border-surface-border p-6 md:p-8">
+          <h2 className="font-serif text-headline-md font-semibold text-ink tracking-tight mb-4 flex items-center gap-2">
+            <Cpu className="w-5 h-5 text-accent" />
+            Content Research
+          </h2>
+          <p className="mb-4">
+            Every technical claim in a GamersPulse article is traced to a checkable source: official
+            documentation, patch notes, developer announcements, or firsthand testing. Where we rely on
+            secondary reporting, we identify the source and distinguish documented fact from inference.
+          </p>
+          <ul className="space-y-3 text-sm sm:text-base">
+            <li className="flex items-start gap-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0" />
+              <span>
+                <strong>Primary sources first:</strong> We prefer official documentation and developer statements over third-party summaries.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0" />
+              <span>
+                <strong>No fabricated data:</strong> We do not invent benchmarks, hardware tests, quotations, or sources. If a claim cannot be verified, we rewrite it cautiously or remove it.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0" />
+              <span>
+                <strong>Human review:</strong> Every article is reviewed and fact-checked before publication. AI may assist drafting, but nothing is published unreviewed.
               </span>
             </li>
           </ul>

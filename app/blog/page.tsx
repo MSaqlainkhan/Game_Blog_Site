@@ -6,6 +6,10 @@ import { ArrowRight, BookOpen, Clock } from 'lucide-react';
 
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { articles } from '@/data/articles';
+import {
+  articleCategories,
+  getArticlesByCategory,
+} from '@/data/article-categories';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -32,11 +36,45 @@ export default function BlogIndexPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-ink-muted max-w-3xl leading-relaxed">
-            Read our in-depth blog posts covering modern game engine technology, handheld PC performance,
-            system optimization, and gaming industry analysis.
+            Read our in-depth blog posts covering modern game engine technology, handheld PC
+            performance, system optimization, and gaming industry analysis.
           </p>
         </header>
 
+        {/* Categories */}
+        <section className="mb-12">
+          <h2 className="font-serif text-2xl font-semibold text-ink tracking-tight mb-6">
+            Browse by Category
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {articleCategories
+              .map((category) => {
+                const count = getArticlesByCategory(category.slug).length;
+                if (count === 0) return null;
+                return (
+                  <Link
+                    key={category.slug}
+                    href={`/category/${category.slug}`}
+                    className="group flex flex-col p-6 bg-white rounded-lg border border-surface-border hover:border-accent/40 transition-colors"
+                  >
+                    <h3 className="font-serif text-xl font-semibold text-ink mb-2 group-hover:text-accent transition-colors">
+                      {category.name}
+                    </h3>
+                    <p className="text-sm text-ink-muted line-clamp-2 mb-4">
+                      {category.description}
+                    </p>
+                    <span className="mt-auto inline-flex items-center gap-1 text-xs font-semibold text-accent-hover">
+                      {count} {count === 1 ? 'article' : 'articles'}
+                      <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </Link>
+                );
+              })
+              .filter(Boolean)}
+          </div>
+        </section>
+
+        {/* All Articles */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {articles.map((article, idx) => (
             <article
@@ -63,9 +101,7 @@ export default function BlogIndexPage() {
                 </div>
 
                 <h2 className="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-3 group-hover:text-accent transition-colors">
-                  <Link href={`/blog/${article.slug}`}>
-                    {article.title}
-                  </Link>
+                  <Link href={`/blog/${article.slug}`}>{article.title}</Link>
                 </h2>
 
                 <p className="text-sm text-ink-muted line-clamp-3 leading-relaxed mb-6">
