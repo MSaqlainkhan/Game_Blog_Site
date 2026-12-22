@@ -224,7 +224,7 @@ export default function BlogPostPage({ params }: PageProps) {
           <main className="lg:col-span-8">
             {/* Table of contents */}
             {hasToc && (
-              <nav className="sticky top-8 mb-10 w-full lg:w-auto order-first lg:order-none pl-6 lg:pl-0 border-l border-surface-border">
+              <nav className="mb-10 w-full pl-6 lg:pl-0 border-l border-surface-border">
                 <h3 className="text-xs font-semibold uppercase tracking-widest text-ink-faint mb-3">
                   In this article
                 </h3>
