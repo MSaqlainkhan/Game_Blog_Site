@@ -54,18 +54,26 @@ export const NAV_LINKS = [
 /**
  * Advertising configuration.
  *
- * The publisher ID is supplied by Google AdSense and must never be invented.
- * It is read from the environment so it can be rotated without a code change.
+ * The publisher ID is supplied by Google AdSense. It is set here as the default
+ * for this site and can still be overridden from the environment, so it can be
+ * rotated without a code change.
  *
- * `adsenseConfigured` is false when the variable is missing or still holds the
- * documented placeholder — in that case no AdSense script is emitted at all.
+ * `adsenseConfigured` is false when no valid ID is available — in that case no
+ * AdSense script is emitted at all.
  */
 const ADSENSE_PLACEHOLDER = 'REPLACE_WITH_REAL_ADSENSE_PUBLISHER_ID';
+const DEFAULT_ADSENSE_PUBLISHER_ID = 'ca-pub-7643058739252135';
 
 const rawPublisherId = process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID?.trim();
 
-export const ADSENSE_PUBLISHER_ID =
-  rawPublisherId && rawPublisherId !== ADSENSE_PLACEHOLDER ? rawPublisherId : undefined;
+const resolvedPublisherId =
+  rawPublisherId && rawPublisherId !== ADSENSE_PLACEHOLDER
+    ? rawPublisherId
+    : DEFAULT_ADSENSE_PUBLISHER_ID;
+
+export const ADSENSE_PUBLISHER_ID = /^ca-pub-\d+$/.test(resolvedPublisherId)
+  ? resolvedPublisherId
+  : undefined;
 
 export function adsenseConfigured(): boolean {
   return Boolean(ADSENSE_PUBLISHER_ID);
